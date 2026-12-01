@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>「本家アプリは消えた」は誤報だった — CC Stories</title>
+    <meta name="description" content="CC Stories — 作業の物語集: 「本家アプリは消えた」は誤報だった">
+    <meta property="og:title" content="「本家アプリは消えた」は誤報だった — CC Stories">
+    <meta property="og:description" content="「本家アプリは消えた」は誤報だった — 専門用語なしの物語と技術解説のペア">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://fukukei23.github.io/cc-stories-guide/chapters/076.html">
+    <meta property="og:image" content="https://fukukei23.github.io/cc-stories-guide/assets/ogp.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+</head>
+<body>
+    <header class="site-header">
+        <button class="menu-toggle" aria-label="メニュー" id="menuToggle">
+            <span></span><span></span><span></span>
+        </button>
+        <a href="../index.html" class="site-title">📚 CC Stories</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="テーマ切替">
+            <span class="icon-light">☀️</span>
+            <span class="icon-dark">🌙</span>
+        </button>
+    </header>
+
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="../index.html">🏠 ホーム</a>
+        </div>
+        
+        <a href="002-llm.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スキル物語 「マルチLLMレビューして」と言ったら別々の目で見てくれる話
+        </a>
+        
+        <a href="003.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スキル物語 「おはよう」と言ったら昨日が戻ってきた話
+        </a>
+        
+        <a href="003-ssot.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スキル物語 「記録して」と言ったらSSOTに勝手に入る話
+        </a>
+        
+        <a href="006.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スキル物語 「定期実行作って」と言ったら排他込みで組んでくれる話
+        </a>
+        
+        <a href="007.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スキル物語 「今夜はミニマックス」と言ったら裏側のレート制限を切り替えてくれる話
+        </a>
+        
+        <a href="008-5.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スキル物語 「返信文を書いて」と言ったら5禁止に気をつけて整えてくれる話
+        </a>
+        
+        <a href="009.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スキル物語 「リポジトリレビューして」と言ったら品質を点数で出してくれる話
+        </a>
+        
+        <a href="010-dev-cycle.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スキル物語 「dev-cycle」と言うと開発のサイクルが一巡する話
+        </a>
+        
+        <a href="022.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スキル物語 「引き継ぎ」と言ったら明日の自分に手紙を書いてくれた話
+        </a>
+        
+        <a href="023.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スキル物語 「比較して」と言ったら選択肢を深掘りして推奨まで出してきた話
+        </a>
+        
+        <a href="024-ssot.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スキル物語 「SSOTから探して」と言ったら過去の失敗を掘り返してきた話
+        </a>
+        
+        <a href="029.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            歌詞は合格点なのに歌は冴えなかった話——品質チェックが「言葉」から「音」へ進んだ話
+        </a>
+        
+        <a href="039-8.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            必須タグがなくても8割の点数が出てしまった話
+        </a>
+        
+        <a href="001.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            「テストは充分？」という一言
+        </a>
+        
+        <a href="002.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            防災フックが鳴らなかった話
+        </a>
+        
+        <a href="004.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            作業物語 「歌詞は合ってるのに、なぜか曲が盛り上がらない話」
+        </a>
+        
+        <a href="005.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            作業物語 「自動で呟かせる前夜、調べたら地雷が一杯だった話」
+        </a>
+        
+        <a href="011-youtubeai.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スキル物語 「YouTubeを投げる」と言ったら生成AI用プロンプト仕様書が出てくる話
+        </a>
+        
+        <a href="012-commit3.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            他の作業を巻き込んでcommitする事故を3つの見張り役で潰した話
+        </a>
+        
+        <a href="013-ai.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            AIにファイルを書き換えさせる前に「いいですか？」と聞かせる話
+        </a>
+        
+        <a href="014-ai3.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            AIの直し提案が3体そろって否定された話
+        </a>
+        
+        <a href="015-1.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            設定を1枚の帳票に集めて書き忘れ事故を潰した話
+        </a>
+        
+        <a href="016-ai.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            AI審査員の盲点を人間の一言と説明書の改良で塞いだ話
+        </a>
+        
+        <a href="017-ai.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            AIに下調べの省略をさせない検問を作った話
+        </a>
+        
+        <a href="018.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            検問の穴を塞ぐと別の穴が開いて、最後は自分の違和感が正しかった話
+        </a>
+        
+        <a href="019-ai.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            作業物語 「曲作って」と言ったらAIの癖に振り回されない道具立てになっていた話
+        </a>
+        
+        <a href="021-reverse-engineer-song.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            013の次に見えた「聴くだけじゃ足りない」
+        </a>
+        
+        <a href="025-5.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            記録してと言ったら書込先を決めるまでに5回も検問された話
+        </a>
+        
+        <a href="026-ssot-record.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            「保存先くらい機械に任せて」という一言から始まった設計が、気づけば禁止条件だらけになっていた話
+        </a>
+        
+        <a href="027.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            宿題の答え合わせをしたら、直っていたのは「機械で直せるところ」だけだった話
+        </a>
+        
+        <a href="028-1000.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            差分1000件の正体は作りかけの絵だった話
+        </a>
+        
+        <a href="037-0.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スコア式を0点に合わせたら逆に必要なものが見えてきた話
+        </a>
+        
+        <a href="038-ai.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            字幕が一文字も出ていない動画を、AIは「出ています」と答えた話
+        </a>
+        
+        <a href="041.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スコアが全部同じだった構造的不具合は仕組みを変えないと動かない話
+        </a>
+        
+        <a href="042.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            宣言を書かないだけで全部素通りできた話
+        </a>
+        
+        <a href="043-llm.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            機械の点数は当てにならないと思ったらLLMの判定にも曖昧さが残った話
+        </a>
+        
+        <a href="044.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            壊れたのは一つだと思ったら二重の故障が互いの正体を隠していた話
+        </a>
+        
+        <a href="045-nemotronorp.py3.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            幽霊モデルという見えない故障 ― Nemotron死亡事象とorp.pyの3層防御
+        </a>
+        
+        <a href="046-95.5%-ai.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            測ってみたら95.5%が間違いだった話 ― AI校正ツールの部分採用判断
+        </a>
+        
+        <a href="047-2-44+1.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            補強2+4採用と4セル検証+1週間試験運用 ― symlinkの想定外UNC解決との付き合い方
+        </a>
+        
+        <a href="048.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            毎回出る確認ダイアログの正体は、使い捨ての道具だった
+        </a>
+        
+        <a href="049-ssot-record.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            ssot-recordデータフロー判定アルゴリズム
+        </a>
+        
+        <a href="050-url30%.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            「自動でつぶやく機械を作った」のに、走り出す前に止まってくれた話
+        </a>
+        
+        <a href="051.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            「毎日正午の再試行を予約した」ら、その予約が自分で自分を消せずに残り続けていた話
+        </a>
+        
+        <a href="052-durable-cron9c351486.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            &#34;迷子のdurable-cronが9c351486を発射していた話&#34;
+        </a>
+        
+        <a href="053-12.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            「測定器が壊れている」せいで、直っていたはずの合格が12件も眠っていた話
+        </a>
+        
+        <a href="054-db.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            構造的失敗を先に作る勇気でDBマイグレーションを書き直した話
+        </a>
+        
+        <a href="055-ai.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            「見えないはずのAIがスライドの文字を読んでいた話」
+        </a>
+        
+        <a href="056.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            バージョン番号ひとつで壊れる世界
+        </a>
+        
+        <a href="057-207.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            道具207個の工具箱は導入初日に鍵をかけた話
+        </a>
+        
+        <a href="058.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            テスト全合格なのに繋がっていなかった話
+        </a>
+        
+        <a href="059.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            外部ツールのインストーラが中枢設定を勝手に書こうとした話
+        </a>
+        
+        <a href="060-ai30.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            AIが作った検査機械は本番投入前に人間が30件採点する話
+        </a>
+        
+        <a href="061.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            その作業は無理と決めつける前に引き出しを開けよう
+        </a>
+        
+        <a href="062.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            わざと汚したテストファイルが、検査網の穴を暴いた話
+        </a>
+        
+        <a href="063.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            攻撃事件の教訓チェックリストで自分のアプリの金庫が開いていた話
+        </a>
+        
+        <a href="064-7.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            毎晩「お知らせ」は届いていたのに、7日間誰も動かなかった話
+        </a>
+        
+        <a href="065-ai.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            AIが書いた日本語に、中国語の字が混ざっていた話
+        </a>
+        
+        <a href="066-4.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            4日間閉まっていた家が、警備員を全員出勤停止にした話
+        </a>
+        
+        <a href="067.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            何もしていない夜こそ、検査機は不合格を出した話
+        </a>
+        
+        <a href="068.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            見えない乱数を、差し込める部品にした話
+        </a>
+        
+        <a href="069.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            夜の見張り番が自分の名前を忘れて倒れていた話
+        </a>
+        
+        <a href="070.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            作業物語 「記録して」と言ったら説明書を全部読んでいた。目次引きに作り直した話
+        </a>
+        
+        <a href="071-1-putaway.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            作業物語 「明日12時に試します」を、残り時間1回だけの設定にした話
+        </a>
+        
+        <a href="072.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            作業物語 「フックが動かない」と言って設定を直しかけたら、原因の読み違えだった話
+        </a>
+        
+        <a href="073-16803.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            作業物語 1,680行の書き換えを36回の小分けと3人のAI合議で間違いゼロで終わらせた話
+        </a>
+        
+        <a href="074-on.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            074_印刷機はおまかせ補正ONでだけ正しく刷れた話
+        </a>
+        
+        <a href="075-2.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            075_記録表が満点でも実質が2日なら達成ではない話
+        </a>
+        
+        <a href="076.html"
+           class="sidebar-link active">
+            <span class="sidebar-icon">📄</span>
+            「本家アプリは消えた」は誤報だった
+        </a>
+        
+    </nav>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="content">
+        <div class="chapter-nav-top">
+            
+            <a href="075-2.html" class="nav-prev">← 075_記録表が満点でも実質が2日なら達成ではない話</a>
+            
+            
+        </div>
+
+        <div class="episode-badge">第76話</div>
+        <article class="chapter-body">
+            <hr />
+<h2>date: 2026-12-01
+type: 使い方解説
+project: formula-pad-study
+source_record: 01_DECISIONS/formula-pad-study/2026-11-28_M5 Screen統合実装とedge-to-edge余白対策.md</h2>
+<h1>076: 「本家アプリは消えた」は誤報だった — 同一端末並走で電卓アプリの契約が7つ固まった話</h1>
+<p>ある日のこと、開発記録にはこう書いてあった。「実機には本家電卓アプリが無い。分割画面が必須で再インストールも不可能。だから本家との見比べはできない」——。</p>
+<p>これを鵜呑みにしていれば、電卓アプリ開発の大事な区切りは「推測で進める」しかなかった。でも、ほんの1行のコマンドを打ってアプリ一覧を実測したら、<strong>本家アプリがそこにいた</strong>。起動も普通に成功する。「消えた」は誤報だった。</p>
+<p>同一端末に本家と自作が並んで置ける。これはつまり「本家で何を押すと画面に何が出るか」を片手で確認しながら、自作アプリを同じ端末で同じように動かせるという意味だ。開発側は迷わずその状態を活かした。<strong>本家の電卓を34個の実験パターンで連打して、挙動を7つの「契約」として書き留めた</strong>のだ。全角のＭを押したら何になるか。答えが出る前の式で「=」を押したらどうなるか。カッコを開くボタンはどのタイミングで自動で閉じるか。そういう細かい決まりごとを、推測ではなく実測で固めた。</p>
+<p>契約が固まったら、あとはそれを守るテストを先に書いて（テストが赤くなるのを確認してから）実装する、いつもの手順で進めた。テストは合計512本、全部緑。</p>
+<p>ところが、いざ実機で見てみると画面が変だ。ステータスバー（時刻や電池残量が表示される上帯）とアプリの計算結果表示が<strong>重なって見える</strong>。原因はAndroidの新しい画面ルール「edge-to-edge強制」。上の余白を空けるための普通の指定（padding）が、このルールの下では<strong>黙って無視される</strong>。しかも「どこに書いたpaddingなら効くか」は一様ではなく、root（いちばん外側）では無視されるのに、内側の入れ子では効く——という実測が分かった。</p>
+<p>最終的な解決法は素朴だった。<strong>「高さを明示した空の部品（スペーサ）」を一番上に置く</strong>。高さを直に持つ部品は自動余白の影響を受けないので、計算結果の表示は本来の位置（ステータスバーの下）に戻った。実機スクショで目視確認し、本家との並走検証は7項目全部「一致」で合格。途中、「fixtureの前提が間違っていたから直そう」と思ったら、本家実測の結果、その前提のほうが正しかったため訂正案を撤回する一幕もあった。</p>
+<p>教訓は3つ。「消えた」は実測してから信じる（1行の確認で覆った）。挙動の「契約」は推測でなく本家実測で固める（34実験→7契約）。そして画面の余白問題は、正攻法が黙って無効化される時代になったので、実機スクショでの目視確認を省略しない。</p>
+<p>&lt;details&gt;&lt;summary&gt;▶ 技術的にどうなってるか&lt;/summary&gt;</p>
+<p><strong>前提</strong>: React Native（targetSdk 36・Android 16相当）の電卓アプリを、本家Panecal（jp.ne.kutu.Panecal v7.8.0(250)）と同一実機（Pixel 9a）で並走検証する工程の話。正典: <code>01_DECISIONS/formula-pad-study/2026-11-28_M5 Screen統合実装とedge-to-edge余白対策.md</code></p>
+<p><strong>1. 実測が覆した前提</strong>: handoffに「本家削除済み・split必須で再install不能」とあったが、<code>pm list packages</code> で <code>jp.ne.kutu.Panecal</code> を確認・起動成功。観察の近道（handoff読み切り）が誤情報源だった実例。</p>
+<p><strong>2. 観察34実験→契約7件</strong>: 全角Ｍ（ALT+.＝Ｍ変数・メモリ解決）・Ans=0の無視・SHIFT+.の格納・不完全式でのeq挙動・スマート括弧・Mode 2行表示・⑥既知差異（dms単独tap=notImplemented化）。これを fixture として凍結し、TDD（bracket.ts 新規・stackDisplay・layout.ts・CalculatorScreen）で実装。テスト合計512本緑。</p>
+<p><strong>3. edge-to-edge問題の切り分け</strong>: targetSdk 36 の edge-to-edge 強制下では、<code>paddingTop</code>/<code>marginTop</code> が WindowInsets の自動paddingに上書きされ無効になる。実測で「rootのpaddingは無効／内側コンテナのpaddingは有効／明示的高さのView（スペーサ）は位置保持」という3段階を切り分け、<strong>スペーサ方式</strong>を採用（ModeLineの実位置が y=7..72 → y=162..227 に復帰）。</p>
+<p><strong>4. 検証</strong>: 9a実機並走検証7/7 verified・self-inspectでフレーク1件修正+未カバー1件補完。falsification条件（「bounds.top&lt;152pxへの後退」「並走でverified=False 1件以上」）まで記録済み。</p>
+<p>&lt;/details&gt;</p>
+
+        </article>
+
+        <nav class="chapter-nav-bottom">
+            
+            <a href="075-2.html" class="nav-card prev">
+                <span class="nav-label">← 前の章</span>
+                <span class="nav-title">📄 075_記録表が満点でも実質が2日なら達成ではない話</span>
+            </a>
+            
+            
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <p>CC Stories — <a href="https://github.com/fukukei23/cc-stories-guide">GitHub</a>
+         · <a href="https://fukukei23.github.io/ssot-guide/">SSOT Guide</a>
+         · <a href="https://fukukei23.github.io/loop-engineering-guide/">Loop Engineering Guide</a>
+         · <a href="https://fukukei23.github.io/guides/">技術ガイド集</a>
+         · <a href="https://fukukei23.github.io/">fukukei23</a></p>
+    </footer>
+
+    <script src="../assets/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            themeVariables: { fontSize: '14px' }
+        });
+    </script>
+</body>
+</html>
