@@ -234,3 +234,9 @@
   confidence: high
   episode: '075'
   source: 01_DECISIONS/claude-code/2026-10-19_第2の脳移植-Phase1-DoD再判定第8回と補強2試験運用判定.md
+- date: 2026-12-01
+  episode: "076"
+  type: 使い方解説
+  source: 01_DECISIONS/formula-pad-study/2026-11-28_M5 Screen統合実装とedge-to-edge余白対策.md
+  reason: スコア4.25の最上位未登場候補・handoff誤情報（本家削除済み）を実測で覆した観察→契約確定→TDD実装→並走合格の流れが物語化向き
+  confidence: high
