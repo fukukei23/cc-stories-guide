@@ -240,3 +240,9 @@
   source: 01_DECISIONS/formula-pad-study/2026-11-28_M5 Screen統合実装とedge-to-edge余白対策.md
   reason: スコア4.25の最上位未登場候補・handoff誤情報（本家削除済み）を実測で覆した観察→契約確定→TDD実装→並走合格の流れが物語化向き
   confidence: high
+- date: 2026-12-04
+  type: 事故解決
+  reason: IM連携の無反応が3段階の別原因（許可申請の項目不足・裏側の通信線固まり・デフォルト仕様の貼り紙不足）で積み重なった多重原因事故・設定画面が正しく見えても動かない構造の復習教材として物語化向き
+  confidence: high
+  episode: 077
+  source: 01_DECISIONS/openclaw-stack/2026-12-03_AutoClawDiscordIM連携疎通成功とトラブルシュート完遂.md
