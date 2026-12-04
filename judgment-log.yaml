@@ -246,3 +246,9 @@
   confidence: high
   episode: 077
   source: 01_DECISIONS/openclaw-stack/2026-12-03_AutoClawDiscordIM連携疎通成功とトラブルシュート完遂.md
+- date: 2026-12-04
+  type: 使い方解説
+  reason: 最上位候補（4.22点）を物語化・「目的と手段の取り違え」を本人自覚の言葉で踏みとどまった原点回帰→7経路実測でAPI不在→タイトル正体はクラウド管理と確定→書換不可能でも目的に近づける軽量3点セット採用の流れを「不可能でも目的は達成できる」の教訓に統合
+  confidence: high
+  episode: '078'
+  source: 01_DECISIONS/claude-code/2026-10-21_セッション自動命名リネーム機能-原点回帰とPlan叩き台-整理待ち.md
