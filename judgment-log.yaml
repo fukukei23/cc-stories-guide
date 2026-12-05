@@ -252,3 +252,9 @@
   confidence: high
   episode: '078'
   source: 01_DECISIONS/claude-code/2026-10-21_セッション自動命名リネーム機能-原点回帰とPlan叩き台-整理待ち.md
+- date: 2026-12-05
+  type: 事故解決
+  reason: 押せないボタン問題の2段階解決〔横並びあふれ→折り返し+左寄せ・footer画面外→flex:1+ナビバー沈み→insets〕を「直したつもりの次にもう一度押す」の教訓に統合・自動テスト緑でも実機でしか見えない領域の対比が核
+  confidence: high
+  episode: '079'
+  source: 01_DECISIONS/formula-pad-study/2026-12-05_DRG dialog画面外問題とsettings footerナビバー沈み修正完遂.md
