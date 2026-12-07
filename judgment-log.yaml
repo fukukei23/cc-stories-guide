@@ -258,3 +258,9 @@
   confidence: high
   episode: '079'
   source: 01_DECISIONS/formula-pad-study/2026-12-05_DRG dialog画面外問題とsettings footerナビバー沈み修正完遂.md
+- date: 2026-12-07
+  type: 事故解決
+  reason: 4機AIレビューが「契約範囲が未確定」と大騒ぎしたcritical指摘の真因は・レビュー依頼文にCC自身が書いた「有償版」という誤った一言だった。ふくけいの素朴な疑問「課金しないと観測できないのでは？」を契機に証拠画像を実再視認→無料版にも設定が実在と訂正→決定を受けて実装完遂。レビューの指摘の出所（レビュー依頼文の前提）を疑うことの価値が核
+  confidence: high
+  episode: '080'
+  source: 01_DECISIONS/formula-pad-study/2026-12-06_M6実装反映判断④⑤完遂-dmsFormat設定とnormalizeMinus3経路.md
