@@ -264,3 +264,9 @@
   confidence: high
   episode: '080'
   source: 01_DECISIONS/formula-pad-study/2026-12-06_M6実装反映判断④⑤完遂-dmsFormat設定とnormalizeMinus3経路.md
+- date: 2026-12-08
+  type: 使い方解説
+  reason: 最上位候補（4.17点・judgment-log未登場）を物語化・「運用ルール（案A）が自己制御頼みで破綻→gate側を直す案B（複合シグナル重み付きスコア）」の流れを「決まりは人ではなく仕組みで守らせる」の教訓に統合・本セッションで実際にD1差戻しを受ける当事者体験とも重なる題材
+  confidence: high
+  episode: '081'
+  source: 01_DECISIONS/claude-code/2026-10-21_check-fail-coverage_D1-enforce-待機応答誤発火防止-案B-設計spec化.md
