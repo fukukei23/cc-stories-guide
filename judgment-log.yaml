@@ -270,3 +270,9 @@
   confidence: high
   episode: '081'
   source: 01_DECISIONS/claude-code/2026-10-21_check-fail-coverage_D1-enforce-待機応答誤発火防止-案B-設計spec化.md
+- date: 2026-12-11
+  type: 使い方解説
+  reason: 最上位候補（4.14点・judgment-log未登場）を物語化・「40件調査で3層整理→掃除ガチャ×Android×一人暮らし×$1.99の空き地発見→4機MLR28指摘で空白を空白のまま残す・単一事例は仮説運び・P0は要素でなくタスクカタログ拡充」の流れを「ないと見つけていないは別の文」の教訓に統合
+  confidence: high
+  episode: '082'
+  source: 01_DECISIONS/microwin-app/2026-10-27_MicroWin類似アプリ競合調査と取り入れ要素提案.md
