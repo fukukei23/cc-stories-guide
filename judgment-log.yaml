@@ -276,3 +276,9 @@
   confidence: high
   episode: '082'
   source: 01_DECISIONS/microwin-app/2026-10-27_MicroWin類似アプリ競合調査と取り入れ要素提案.md
+- date: 2026-12-15
+  type: 事故解決
+  reason: 最上位候補（4.14点・judgment-log未登場）を物語化・「侵入テスト24件→13件を実コード突合し2点の誇張を訂正→実稼働経路のみ最小修正→裁定自体の誤りも実装中に訂正」の流れを「診断結果は実物と突き合わせる」の教訓に統合
+  confidence: high
+  episode: '084'
+  source: 01_DECISIONS/NexusCore/2026-11-17_Strix自動診断24件と精度検証裁定.md
