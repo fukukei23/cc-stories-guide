@@ -282,3 +282,15 @@
   confidence: high
   episode: '084'
   source: 01_DECISIONS/NexusCore/2026-11-17_Strix自動診断24件と精度検証裁定.md
+- date: 2026-12-18
+  type: 事故解決
+  reason: 時計合わせが5書式全滅し「機能不在」判定に至った調査（正規手順が通用しない機種差の切り分け過程が物語成立）
+  confidence: high
+  episode: '085'
+  source: 01_DECISIONS/claude-code/2026-12-18_ICレコーダー4回目実行とMRECSET時計設定調査.md
+- date: 2026-12-18
+  type: 事故解決
+  reason: ffmpegがループの標準入力（ファイル一覧）を消費して静かに壊れる事故の検出と-nostdin解決（「成功したつもり」を機械検査で暴く話）
+  confidence: high
+  episode: '086'
+  source: 10_DAILY/2026-12-18.md
