@@ -300,3 +300,9 @@
   confidence: high
   episode: '087'
   source: 01_DECISIONS/claude-code/2026-12-15_night-loop tour取得JSスクロール恒久規定化.md
+- date: 2026-12-18
+  type: 事故解決
+  reason: クロージング判定で有効データ1件/9runを発見し測定器側の配線欠落3種（題庫分離・上限未結線・通知403）を修復した回+fixture乖離で9日間検知されなかった教訓
+  confidence: high
+  episode: '087'
+  source: 01_DECISIONS/NexusCore/2026-09-19_Phase5クロージング判定-計測パイプライン機能不全5件修復.md
