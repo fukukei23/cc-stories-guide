@@ -294,3 +294,9 @@
   confidence: high
   episode: '086'
   source: 10_DAILY/2026-12-18.md
+- date: 2026-12-18
+  type: 事故解決・反復解消
+  reason: 自動検証が仕上げを2回差戻し〔ピン留め混入等6指摘→v2修正・記録訂正3指摘〕して品質を止めた回+実機検証を合成セッション注入で完遂した回
+  confidence: high
+  episode: '087'
+  source: 01_DECISIONS/claude-code/2026-12-15_night-loop tour取得JSスクロール恒久規定化.md
