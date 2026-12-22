@@ -306,3 +306,9 @@
   confidence: high
   episode: '087'
   source: 01_DECISIONS/NexusCore/2026-09-19_Phase5クロージング判定-計測パイプライン機能不全5件修復.md
+- date: 2026-12-22
+  type: 事故解決
+  reason: 頑丈さ検査は5反復全合格で謎の自動停止（押す順番依存・3/3再現）を発見した回+図面と現物の乖離4件を数え上げた回
+  confidence: high
+  episode: '088'
+  source: 01_DECISIONS/nemly-app/2026-11-13_§8残検証実測と謎stop発見.md
