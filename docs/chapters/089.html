@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>証明つき言語の道具箱を自前で作った話 — CC Stories</title>
+    <meta name="description" content="CC Stories — 作業の物語集: 証明つき言語の道具箱を自前で作った話">
+    <meta property="og:title" content="証明つき言語の道具箱を自前で作った話 — CC Stories">
+    <meta property="og:description" content="証明つき言語の道具箱を自前で作った話 — 専門用語なしの物語と技術解説のペア">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://fukukei23.github.io/cc-stories-guide/chapters/089.html">
+    <meta property="og:image" content="https://fukukei23.github.io/cc-stories-guide/assets/ogp.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+</head>
+<body>
+    <header class="site-header">
+        <button class="menu-toggle" aria-label="メニュー" id="menuToggle">
+            <span></span><span></span><span></span>
+        </button>
+        <a href="../index.html" class="site-title">📚 CC Stories</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="テーマ切替">
+            <span class="icon-light">☀️</span>
+            <span class="icon-dark">🌙</span>
+        </button>
+    </header>
+
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="../index.html">🏠 ホーム</a>
+        </div>
+        
+        <a href="002-llm.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スキル物語 「マルチLLMレビューして」と言ったら別々の目で見てくれる話
+        </a>
+        
+        <a href="003.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スキル物語 「おはよう」と言ったら昨日が戻ってきた話
+        </a>
+        
+        <a href="003-ssot.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スキル物語 「記録して」と言ったらSSOTに勝手に入る話
+        </a>
+        
+        <a href="006.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スキル物語 「定期実行作って」と言ったら排他込みで組んでくれる話
+        </a>
+        
+        <a href="007.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スキル物語 「今夜はミニマックス」と言ったら裏側のレート制限を切り替えてくれる話
+        </a>
+        
+        <a href="008-5.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スキル物語 「返信文を書いて」と言ったら5禁止に気をつけて整えてくれる話
+        </a>
+        
+        <a href="009.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スキル物語 「リポジトリレビューして」と言ったら品質を点数で出してくれる話
+        </a>
+        
+        <a href="010-dev-cycle.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スキル物語 「dev-cycle」と言うと開発のサイクルが一巡する話
+        </a>
+        
+        <a href="022.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スキル物語 「引き継ぎ」と言ったら明日の自分に手紙を書いてくれた話
+        </a>
+        
+        <a href="023.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スキル物語 「比較して」と言ったら選択肢を深掘りして推奨まで出してきた話
+        </a>
+        
+        <a href="024-ssot.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スキル物語 「SSOTから探して」と言ったら過去の失敗を掘り返してきた話
+        </a>
+        
+        <a href="029.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            歌詞は合格点なのに歌は冴えなかった話——品質チェックが「言葉」から「音」へ進んだ話
+        </a>
+        
+        <a href="039-8.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            必須タグがなくても8割の点数が出てしまった話
+        </a>
+        
+        <a href="001.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            「テストは充分？」という一言
+        </a>
+        
+        <a href="002.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            防災フックが鳴らなかった話
+        </a>
+        
+        <a href="004.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            作業物語 「歌詞は合ってるのに、なぜか曲が盛り上がらない話」
+        </a>
+        
+        <a href="005.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            作業物語 「自動で呟かせる前夜、調べたら地雷が一杯だった話」
+        </a>
+        
+        <a href="011-youtubeai.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スキル物語 「YouTubeを投げる」と言ったら生成AI用プロンプト仕様書が出てくる話
+        </a>
+        
+        <a href="012-commit3.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            他の作業を巻き込んでcommitする事故を3つの見張り役で潰した話
+        </a>
+        
+        <a href="013-ai.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            AIにファイルを書き換えさせる前に「いいですか？」と聞かせる話
+        </a>
+        
+        <a href="014-ai3.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            AIの直し提案が3体そろって否定された話
+        </a>
+        
+        <a href="015-1.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            設定を1枚の帳票に集めて書き忘れ事故を潰した話
+        </a>
+        
+        <a href="016-ai.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            AI審査員の盲点を人間の一言と説明書の改良で塞いだ話
+        </a>
+        
+        <a href="017-ai.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            AIに下調べの省略をさせない検問を作った話
+        </a>
+        
+        <a href="018.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            検問の穴を塞ぐと別の穴が開いて、最後は自分の違和感が正しかった話
+        </a>
+        
+        <a href="019-ai.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            作業物語 「曲作って」と言ったらAIの癖に振り回されない道具立てになっていた話
+        </a>
+        
+        <a href="021-reverse-engineer-song.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            013の次に見えた「聴くだけじゃ足りない」
+        </a>
+        
+        <a href="025-5.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            記録してと言ったら書込先を決めるまでに5回も検問された話
+        </a>
+        
+        <a href="026-ssot-record.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            「保存先くらい機械に任せて」という一言から始まった設計が、気づけば禁止条件だらけになっていた話
+        </a>
+        
+        <a href="027.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            宿題の答え合わせをしたら、直っていたのは「機械で直せるところ」だけだった話
+        </a>
+        
+        <a href="028-1000.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            差分1000件の正体は作りかけの絵だった話
+        </a>
+        
+        <a href="037-0.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スコア式を0点に合わせたら逆に必要なものが見えてきた話
+        </a>
+        
+        <a href="038-ai.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            字幕が一文字も出ていない動画を、AIは「出ています」と答えた話
+        </a>
+        
+        <a href="041.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            スコアが全部同じだった構造的不具合は仕組みを変えないと動かない話
+        </a>
+        
+        <a href="042.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            宣言を書かないだけで全部素通りできた話
+        </a>
+        
+        <a href="043-llm.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            機械の点数は当てにならないと思ったらLLMの判定にも曖昧さが残った話
+        </a>
+        
+        <a href="044.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            壊れたのは一つだと思ったら二重の故障が互いの正体を隠していた話
+        </a>
+        
+        <a href="045-nemotronorp.py3.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            幽霊モデルという見えない故障 ― Nemotron死亡事象とorp.pyの3層防御
+        </a>
+        
+        <a href="046-95.5%-ai.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            測ってみたら95.5%が間違いだった話 ― AI校正ツールの部分採用判断
+        </a>
+        
+        <a href="047-2-44+1.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            補強2+4採用と4セル検証+1週間試験運用 ― symlinkの想定外UNC解決との付き合い方
+        </a>
+        
+        <a href="048.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            毎回出る確認ダイアログの正体は、使い捨ての道具だった
+        </a>
+        
+        <a href="049-ssot-record.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            ssot-recordデータフロー判定アルゴリズム
+        </a>
+        
+        <a href="050-url30%.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            「自動でつぶやく機械を作った」のに、走り出す前に止まってくれた話
+        </a>
+        
+        <a href="051.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            「毎日正午の再試行を予約した」ら、その予約が自分で自分を消せずに残り続けていた話
+        </a>
+        
+        <a href="052-durable-cron9c351486.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            &#34;迷子のdurable-cronが9c351486を発射していた話&#34;
+        </a>
+        
+        <a href="053-12.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            「測定器が壊れている」せいで、直っていたはずの合格が12件も眠っていた話
+        </a>
+        
+        <a href="054-db.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            構造的失敗を先に作る勇気でDBマイグレーションを書き直した話
+        </a>
+        
+        <a href="055-ai.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            「見えないはずのAIがスライドの文字を読んでいた話」
+        </a>
+        
+        <a href="056.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            バージョン番号ひとつで壊れる世界
+        </a>
+        
+        <a href="057-207.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            道具207個の工具箱は導入初日に鍵をかけた話
+        </a>
+        
+        <a href="058.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            テスト全合格なのに繋がっていなかった話
+        </a>
+        
+        <a href="059.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            外部ツールのインストーラが中枢設定を勝手に書こうとした話
+        </a>
+        
+        <a href="060-ai30.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            AIが作った検査機械は本番投入前に人間が30件採点する話
+        </a>
+        
+        <a href="061.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            その作業は無理と決めつける前に引き出しを開けよう
+        </a>
+        
+        <a href="062.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            わざと汚したテストファイルが、検査網の穴を暴いた話
+        </a>
+        
+        <a href="063.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            攻撃事件の教訓チェックリストで自分のアプリの金庫が開いていた話
+        </a>
+        
+        <a href="064-7.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            毎晩「お知らせ」は届いていたのに、7日間誰も動かなかった話
+        </a>
+        
+        <a href="065-ai.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            AIが書いた日本語に、中国語の字が混ざっていた話
+        </a>
+        
+        <a href="066-4.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            4日間閉まっていた家が、警備員を全員出勤停止にした話
+        </a>
+        
+        <a href="067.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            何もしていない夜こそ、検査機は不合格を出した話
+        </a>
+        
+        <a href="068.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            見えない乱数を、差し込める部品にした話
+        </a>
+        
+        <a href="069.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            夜の見張り番が自分の名前を忘れて倒れていた話
+        </a>
+        
+        <a href="070.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            作業物語 「記録して」と言ったら説明書を全部読んでいた。目次引きに作り直した話
+        </a>
+        
+        <a href="071-1-putaway.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            作業物語 「明日12時に試します」を、残り時間1回だけの設定にした話
+        </a>
+        
+        <a href="072.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            作業物語 「フックが動かない」と言って設定を直しかけたら、原因の読み違えだった話
+        </a>
+        
+        <a href="073-16803.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            作業物語 1,680行の書き換えを36回の小分けと3人のAI合議で間違いゼロで終わらせた話
+        </a>
+        
+        <a href="074-on.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            074_印刷機はおまかせ補正ONでだけ正しく刷れた話
+        </a>
+        
+        <a href="075-2.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            075_記録表が満点でも実質が2日なら達成ではない話
+        </a>
+        
+        <a href="076.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            「本家アプリは消えた」は誤報だった
+        </a>
+        
+        <a href="077-bot.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            設定が全部正しいのにbotだけ黙っていた話
+        </a>
+        
+        <a href="078-7.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            タブの名前を勝手に変える夢が7経路の実測で消えた話
+        </a>
+        
+        <a href="079.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            押せないボタンは、二度見て直った話
+        </a>
+        
+        <a href="080-ai4.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            AI4機が大騒ぎした原因は依頼文の一行だった話
+        </a>
+        
+        <a href="081.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            門番が自分の番兵に怒られ続けた話
+        </a>
+        
+        <a href="082.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            掃除をガチャにしたら空き地だった話
+        </a>
+        
+        <a href="083.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            裏で走る車が燃料を吸っていた話
+        </a>
+        
+        <a href="084.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            鍵を預けた金庫に裏口があった話
+        </a>
+        
+        <a href="085-5.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            合わせられない時計に5通りの鍵が全部通らなかった話
+        </a>
+        
+        <a href="086.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            道具が名簿を食べて静かに終わった話
+        </a>
+        
+        <a href="087.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            測る道具が測れていなかった話
+        </a>
+        
+        <a href="088-stop.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            ボタンを押した順番で壊れる話
+        </a>
+        
+        <a href="089.html"
+           class="sidebar-link active">
+            <span class="sidebar-icon">📄</span>
+            証明つき言語の道具箱を自前で作った話
+        </a>
+        
+    </nav>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="content">
+        <div class="chapter-nav-top">
+            
+            <a href="088-stop.html" class="nav-prev">← ボタンを押した順番で壊れる話</a>
+            
+            
+        </div>
+
+        <div class="episode-badge">第89話</div>
+        <article class="chapter-body">
+            <h1>証明つき言語の道具箱を自前で作った話</h1>
+<h2>困ったこと</h2>
+<p>ふくけいとCCは、プログラムの正しさを数学のように証明してくれる新しい言語「Rattle」を試したくなった。ネットに公式の教科書はあるのに、なぜか道具そのものは配られていない。リリースが一度も出ていないので、使いたければ自分で道具箱を組み立てるしかない。説明書には「作るのに4〜6時間かかる」とまで書いてある。しかたなく組み立てを始めたのに、何度やっても数分で失敗して止まってしまう。同じ所で二度もつまずいて、机の上は失敗メモだらけになった。</p>
+<h2>どう解決したか</h2>
+<p>失敗メモを読み返すと、原因は道具箱の「日付」だった。組み立て手順の一部（と言語とペアの証明補助ツール）は、特定の日付の道具箱を使うよう決め打ちされていた。ところがCCは「いつもの最新の道具箱」を用意していて、作業台が欲しい部品がそこに入っていない。日付を指定して道具箱を揃え直し、さらに足りない部品（別の形式向けの小箱）をその日付の棚から取りにいったら、組み立てが進み始めた。4時間25分かけて製造が完了。最後に出来上がった道具をもう一度ゼロから作って比べたら、1バイトも違わなかった。そして目標だった「Hello, World!」と画面に出る小さなプログラムが、作った道具でちゃんと動いた。</p>
+<h2>何が変わったか</h2>
+<p>「教科書を読んでるだけ」の状態から、「自分の机で証明つきプログラミングができる」状態になった。しかも2回作って1バイトも違わない＝誰が作っても同じ物ができることが確認できたので、この道具を信じて次の一歩に進める。次の目標は、睡眠スコアを計算するプログラムをこの言語で証明つきで書き直し、普段つかっている実装と答え合わせをすること。道具作りは長い回り道に見えたけれど、この回り道がないと始まらない回だった。</p>
+<figure class="story-diagram"><!-- 素材: source/089_証明つき言語の道具箱を自前で作った話.md -->
+<svg viewBox="0 0 960 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="e089-title e089-desc">
+  <title id="e089-title">証明つき言語の道具箱を自前で作った話</title>
+  <desc id="e089-desc">道具が配られていない新言語のため、決め打ちされた日付の道具箱を揃え直して4時間25分でコンパイラを作り、Hello Worldまで到達した6コマの物語。</desc>
+  <defs>
+    <filter id="sketchy" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="1.2"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#sketchy)">
+    <rect x="16" y="64" width="448" height="146" rx="8" fill="var(--bg-card)" stroke="var(--text)" stroke-width="1.4"/>
+    <rect x="496" y="64" width="448" height="146" rx="8" fill="var(--bg-card)" stroke="var(--text)" stroke-width="1.4"/>
+    <rect x="16" y="230" width="448" height="146" rx="8" fill="var(--bg-card)" stroke="var(--text)" stroke-width="1.4"/>
+    <rect x="496" y="230" width="448" height="146" rx="8" fill="var(--bg-card)" stroke="var(--text)" stroke-width="1.4"/>
+    <rect x="16" y="396" width="448" height="146" rx="8" fill="var(--bg-card)" stroke="var(--text)" stroke-width="1.4"/>
+    <rect x="496" y="396" width="448" height="146" rx="8" fill="var(--bg-card)" stroke="var(--text)" stroke-width="1.4"/>
+  </g>
+
+  <g>
+    <circle cx="48" cy="106" r="16" fill="var(--accent-bg)" stroke="var(--text)" stroke-width="1.2"/>
+    <circle cx="528" cy="106" r="16" fill="var(--accent-bg)" stroke="var(--text)" stroke-width="1.2"/>
+    <circle cx="48" cy="272" r="16" fill="var(--accent-bg)" stroke="var(--text)" stroke-width="1.2"/>
+    <circle cx="528" cy="272" r="16" fill="var(--accent-bg)" stroke="var(--text)" stroke-width="1.2"/>
+    <circle cx="48" cy="438" r="16" fill="var(--accent-bg)" stroke="var(--text)" stroke-width="1.2"/>
+    <circle cx="528" cy="438" r="16" fill="var(--accent-bg)" stroke="var(--text)" stroke-width="1.2"/>
+  </g>
+
+  <g font-family="'Noto Sans JP', sans-serif">
+
+    <g text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-dark)">
+      <text x="48" y="111">1</text>
+      <text x="528" y="111">2</text>
+      <text x="48" y="277">3</text>
+      <text x="528" y="277">4</text>
+      <text x="48" y="443">5</text>
+      <text x="528" y="443">6</text>
+    </g>
+
+    <!-- パネル1: 教科書と空の道具箱 -->
+    <g>
+      <rect x="80" y="110" width="66" height="52" rx="4" fill="var(--accent-bg)" stroke="var(--text)" stroke-width="1.2"/>
+      <line x1="88" y1="126" x2="138" y2="126" stroke="var(--text)" stroke-width="1"/>
+      <line x1="88" y1="136" x2="138" y2="136" stroke="var(--text)" stroke-width="1"/>
+      <line x1="88" y1="146" x2="126" y2="146" stroke="var(--text)" stroke-width="1"/>
+      <rect x="96" y="172" width="52" height="18" rx="3" fill="none" stroke="var(--text-secondary)" stroke-width="1.4" stroke-dasharray="4 3"/>
+    </g>
+
+    <!-- パネル2: 止まった作業台と×印 -->
+    <g>
+      <rect x="556" y="120" width="80" height="44" rx="4" fill="var(--bg-secondary)" stroke="var(--text)" stroke-width="1.2"/>
+      <line x1="570" y1="130" x2="582" y2="154" stroke="var(--red)" stroke-width="2.4"/>
+      <line x1="582" y1="130" x2="570" y2="154" stroke="var(--red)" stroke-width="2.4"/>
+      <line x1="606" y1="130" x2="618" y2="154" stroke="var(--red)" stroke-width="2.4"/>
+      <line x1="618" y1="130" x2="606" y2="154" stroke="var(--red)" stroke-width="2.4"/>
+    </g>
+
+    <!-- パネル3: 日付が丸で囲まれたカレンダー -->
+    <g>
+      <rect x="84" y="262" width="66" height="58" rx="4" fill="var(--bg-secondary)" stroke="var(--text)" stroke-width="1.2"/>
+      <line x1="84" y1="278" x2="150" y2="278" stroke="var(--text)" stroke-width="1.2"/>
+      <circle cx="105" cy="300" r="11" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <line x1="122" y1="292" x2="140" y2="292" stroke="var(--text-secondary)" stroke-width="1"/>
+      <line x1="122" y1="304" x2="140" y2="304" stroke="var(--text-secondary)" stroke-width="1"/>
+    </g>
+
+    <!-- パネル4: 同じ棚から部品を取り出す -->
+    <g>
+      <rect x="556" y="256" width="80" height="58" rx="4" fill="var(--bg-secondary)" stroke="var(--text)" stroke-width="1.2"/>
+      <line x1="556" y1="275" x2="636" y2="275" stroke="var(--text)" stroke-width="1"/>
+      <line x1="556" y1="294" x2="636" y2="294" stroke="var(--text)" stroke-width="1"/>
+      <rect x="566" y="279" width="18" height="12" fill="var(--accent-bg)" stroke="var(--text)" stroke-width="1"/>
+      <rect x="566" y="298" width="18" height="12" fill="var(--accent-bg)" stroke="var(--text)" stroke-width="1"/>
+      <line x1="600" y1="285" x2="626" y2="285" stroke="var(--text-secondary)" stroke-width="1"/>
+      <line x1="600" y1="304" x2="626" y2="304" stroke="var(--text-secondary)" stroke-width="1"/>
+    </g>
+
+    <!-- パネル5: 2回作って同じ= -->
+    <g>
+      <rect x="76" y="430" width="38" height="36" rx="4" fill="var(--bg-secondary)" stroke="var(--text)" stroke-width="1.2"/>
+      <rect x="76" y="422" width="38" height="10" fill="var(--accent-bg)" stroke="var(--text)" stroke-width="1"/>
+      <rect x="126" y="430" width="38" height="36" rx="4" fill="var(--bg-secondary)" stroke="var(--text)" stroke-width="1.2"/>
+      <rect x="126" y="422" width="38" height="10" fill="var(--accent-bg)" stroke="var(--text)" stroke-width="1"/>
+      <line x1="76" y1="478" x2="164" y2="478" stroke="var(--green)" stroke-width="2"/>
+    </g>
+
+    <!-- パネル6: Hello! の吹き出し -->
+    <g>
+      <rect x="556" y="424" width="86" height="40" rx="8" fill="var(--accent-bg)" stroke="var(--text)" stroke-width="1.2"/>
+      <polygon points="570,464 584,464 566,484" fill="var(--accent-bg)" stroke="var(--text)" stroke-width="1"/>
+      <text x="599" y="450" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Hello!</text>
+    </g>
+
+    <!-- 見出し（1行） -->
+    <g font-size="16.5" font-weight="700" fill="var(--text)">
+      <text x="178" y="106">配られていない道具</text>
+      <text x="658" y="106">数分で失敗</text>
+      <text x="178" y="272">原因は日付だった</text>
+      <text x="658" y="272">道具箱を揃え直す</text>
+      <text x="178" y="438">4時間25分の製造</text>
+      <text x="658" y="438">Hello, World!</text>
+    </g>
+
+    <!-- キャプション（2行） -->
+    <g font-size="13" fill="var(--text-secondary)">
+      <text x="178" y="150">教科書はあるのに道具は無い</text>
+      <text x="178" y="172">使うなら自分で作るしかない</text>
+      <text x="658" y="150">組み立ては数分で止まる</text>
+      <text x="658" y="172">同じ所で二度つまずく</text>
+      <text x="178" y="316">作業台は特定日の道具箱決め打ち</text>
+      <text x="178" y="338">手元は最新の道具箱だった</text>
+      <text x="658" y="316">指定日の棚から揃え直して</text>
+      <text x="658" y="338">足りない部品も同じ棚から</text>
+      <text x="178" y="482">2回作って比べたら</text>
+      <text x="178" y="504">1バイトも違わなかった</text>
+      <text x="658" y="482">小さなテストが動いた</text>
+      <text x="658" y="504">次は証明つきで書き直す番</text>
+    </g>
+
+    <text x="480" y="566" font-size="11" fill="var(--text)" text-anchor="middle">読む順: 左上から 1 → 2 → 3 → 4 → 5 → 6</text>
+  </g>
+</svg>
+<figcaption>道具が配られていない新言語のため、決め打ちされた日付の道具箱を揃え直して4時間25分でコンパイラを作り、Hello Worldまで到達した6コマの物語。</figcaption></figure>
+<p>&lt;details&gt;&lt;summary&gt;▶ 技術的にどう作ったか&lt;/summary&gt;</p>
+<p>RattleはAnthropic製の依存型検証言語（2026-12-17公開のresearch preview・リリース無しでソースビルド必須）。<code>bootstrap.sh</code>がステージ0〜5でコンパイラを自己再構築し、ステージ4と5のバイト一致まで検証する。本環境では4時間25分で完走（16コア・46GiB RAM）。</p>
+<p>つまずき点は2つ。①言語とペアの証明補助ツール（antt）が<code>rust-toolchain.toml</code>で<code>nightly-2026-08-15</code>をピン指定しており、クロスコンパイル用のmuslターゲットはstableではなく<strong>そのnightlyに</strong><code>rustup target add x86_64-unknown-linux-musl --toolchain nightly-2026-08-15</code>で導入する必要があった（stableへ入れても<code>E0463</code>で失敗）。②Bazel無しのCLI直接ビルドは<code>rattle build std=...,hello=...,std --library-crates core,... --unproved</code>の形で、依存名は先行宣言されたクレートのみ参照でき、<code>--library-crates</code>に<code>core</code>の指定が必須だった。Hello Worldは1.3秒でビルドでき、ELF（x86-64・static-pie）を生成。再ビルドでsha256が同一（決定的）を確認した。なお<code>--unproved</code>でもメモリ安全性の検証は実施され、省略されるのは契約と証明による機能の正しさの方。</p>
+<p>詳細記録はふくけいのSSOT（sleep-algorithmプロジェクト配下の2026-12-23記録）に保存してあり、このサイトからは要約のみを掲載している。</p>
+<p>&lt;/details&gt;</p>
+
+        </article>
+
+        <nav class="chapter-nav-bottom">
+            
+            <a href="088-stop.html" class="nav-card prev">
+                <span class="nav-label">← 前の章</span>
+                <span class="nav-title">📄 ボタンを押した順番で壊れる話</span>
+            </a>
+            
+            
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <p>CC Stories — <a href="https://github.com/fukukei23/cc-stories-guide">GitHub</a>
+         · <a href="https://fukukei23.github.io/ssot-guide/">SSOT Guide</a>
+         · <a href="https://fukukei23.github.io/loop-engineering-guide/">Loop Engineering Guide</a>
+         · <a href="https://fukukei23.github.io/guides/">技術ガイド集</a>
+         · <a href="https://fukukei23.github.io/">fukukei23</a></p>
+    </footer>
+
+    <script src="../assets/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            themeVariables: { fontSize: '14px' }
+        });
+    </script>
+</body>
+</html>

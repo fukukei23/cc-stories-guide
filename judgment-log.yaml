@@ -312,3 +312,9 @@
   confidence: high
   episode: '088'
   source: 01_DECISIONS/nemly-app/2026-11-13_§8残検証実測と謎stop発見.md
+- date: 2026-12-23
+  type: 事故解決
+  reason: 新言語Rattleのコンパイラがリリース無しで自前ビルド必須・失敗2回（nightlyピン+musl罠）を解決しHello Worldまで到達した一連のできごと
+  confidence: high
+  episode: '089'
+  source: 01_DECISIONS/sleep-algorithm/2026-12-23_sleepScore正典逆輸入とRattle実ビルドHello World実測.md
