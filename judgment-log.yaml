@@ -318,3 +318,9 @@
   confidence: high
   episode: '089'
   source: 01_DECISIONS/sleep-algorithm/2026-12-23_sleepScore正典逆輸入とRattle実ビルドHello World実測.md
+- date: 2026-12-24
+  type: 新しい仕様（形式検証による証明付き再実装+クロス検証ツール構築・仕様バグ発見を含む）
+  reason: 検証言語でアルゴリズムを再実装し答え合わせした結果・証明システムが仕様書き間違いと実装バグ候補を暴く構造を実際に動かしたため
+  confidence: high
+  episode: '090'
+  source: 01_DECISIONS/sleep-algorithm/2026-12-24_sleepScoreのRattle証明付き再実装とクロス検証完遂.md
