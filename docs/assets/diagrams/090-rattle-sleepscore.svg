@@ -1,0 +1,116 @@
+<!-- 素材: source/090_証明つき言語で睡眠スコアを書き直した話.md -->
+<svg viewBox="0 0 960 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="d090-title d090-desc">
+  <title id="d090-title">証明つき言語で睡眠スコアを書き直した話</title>
+  <desc id="d090-desc">テストは通る睡眠スコア計算を、小数を整数に置き換えて証明つき言語で書き直し・答え合わせで仕様の書き間違いを発見しながら169ケースで一致させた6コマの物語</desc>
+  <defs>
+    <filter id="sketchy" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="1.2"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#sketchy)">
+    <rect x="16" y="64" width="448" height="146" rx="8" fill="var(--bg-card)" stroke="var(--text)" stroke-width="1.4"/>
+    <rect x="496" y="64" width="448" height="146" rx="8" fill="var(--bg-card)" stroke="var(--text)" stroke-width="1.4"/>
+    <rect x="16" y="230" width="448" height="146" rx="8" fill="var(--bg-card)" stroke="var(--text)" stroke-width="1.4"/>
+    <rect x="496" y="230" width="448" height="146" rx="8" fill="var(--bg-card)" stroke="var(--text)" stroke-width="1.4"/>
+    <rect x="16" y="396" width="448" height="146" rx="8" fill="var(--bg-card)" stroke="var(--text)" stroke-width="1.4"/>
+    <rect x="496" y="396" width="448" height="146" rx="8" fill="var(--bg-card)" stroke="var(--text)" stroke-width="1.4"/>
+  </g>
+
+  <g>
+    <circle cx="48" cy="106" r="16" fill="var(--accent-bg)" stroke="var(--text)" stroke-width="1.2"/>
+    <circle cx="528" cy="106" r="16" fill="var(--accent-bg)" stroke="var(--text)" stroke-width="1.2"/>
+    <circle cx="48" cy="272" r="16" fill="var(--accent-bg)" stroke="var(--text)" stroke-width="1.2"/>
+    <circle cx="528" cy="272" r="16" fill="var(--accent-bg)" stroke="var(--text)" stroke-width="1.2"/>
+    <circle cx="48" cy="438" r="16" fill="var(--accent-bg)" stroke="var(--text)" stroke-width="1.2"/>
+    <circle cx="528" cy="438" r="16" fill="var(--accent-bg)" stroke="var(--text)" stroke-width="1.2"/>
+  </g>
+
+  <g font-family="'Noto Sans JP', sans-serif">
+    <g text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-dark)">
+      <text x="48" y="111">1</text>
+      <text x="528" y="111">2</text>
+      <text x="48" y="277">3</text>
+      <text x="528" y="277">4</text>
+      <text x="48" y="443">5</text>
+      <text x="528" y="443">6</text>
+    </g>
+
+    <g font-size="16.5" font-weight="700" fill="var(--text)">
+      <text x="178" y="106">新人・Rattleが来た</text>
+      <text x="658" y="106">初仕事が苦手な形だった</text>
+      <text x="178" y="272">CCが通訳を用意</text>
+      <text x="658" y="272">Rattleが証明を書いた</text>
+      <text x="178" y="438">元の版と答え合わせ</text>
+      <text x="658" y="438">169個、ぜんぶ一致</text>
+    </g>
+
+    <g font-size="13" fill="var(--text-secondary)">
+      <text x="178" y="150">道具箱4時間・Hello World確認済み。</text>
+      <text x="178" y="172">初仕事は睡眠スコアの書き直し</text>
+      <text x="658" y="150">計算は割り算と四捨五入の塊。</text>
+      <text x="658" y="172">Rattleは小数の証明が苦手</text>
+      <text x="178" y="316">割合は万分率・評点は十分率へ換算し、</text>
+      <text x="178" y="338">小数をぜんぶ整数に置き換えた</text>
+      <text x="658" y="316">約束（契約）を書けば残りは自分で書く。</text>
+      <text x="658" y="338">CCの書き間違いは反例で返してきた</text>
+      <text x="178" y="482">同じ入力で元の版と比べたら、</text>
+      <text x="178" y="504">負のしきい値の1項目だけ4件の食い違い</text>
+      <text x="658" y="482">負の数も符号つき整数で書き直して収束。</text>
+      <text x="658" y="504">睡眠スコアがRattleの証明つきで動く</text>
+    </g>
+
+    <!-- パネル1イラスト: 検査表（3✓と?） -->
+    <g>
+      <rect x="76" y="90" width="80" height="96" rx="6" fill="var(--bg-secondary)" stroke="var(--text)" stroke-width="1.2"/>
+      <path d="M92 108 l6 6 l10 -12" fill="none" stroke="var(--green)" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M92 136 l6 6 l10 -12" fill="none" stroke="var(--green)" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M92 164 l6 6 l10 -12" fill="none" stroke="var(--green)" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="140" cy="110" r="6" fill="none" stroke="var(--text-secondary)" stroke-width="2"/>
+      <circle cx="140" cy="138" r="6" fill="none" stroke="var(--text-secondary)" stroke-width="2"/>
+      <text x="140" y="172" font-size="14" font-weight="700" fill="var(--accent-dark)" text-anchor="middle">?</text>
+    </g>
+
+    <!-- パネル2イラスト: ÷と小数点 -->
+    <g>
+      <rect x="556" y="96" width="82" height="60" rx="6" fill="var(--bg-secondary)" stroke="var(--text)" stroke-width="1.2"/>
+      <text x="597" y="136" font-size="22" font-weight="700" fill="var(--text)" text-anchor="middle">÷ 0.25</text>
+      <path d="M570 168 l14 -14 M566 164 l14 -14" fill="none" stroke="var(--red)" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="620" cy="174" r="14" fill="var(--amber-bg)" stroke="var(--amber)" stroke-width="1.6"/>
+      <text x="620" y="179" font-size="13" font-weight="700" fill="var(--accent-dark)" text-anchor="middle">!</text>
+    </g>
+
+    <!-- パネル3イラスト: 小数が整数棒へ -->
+    <g>
+      <rect x="76" y="256" width="40" height="18" rx="3" fill="var(--bg-secondary)" stroke="var(--text)" stroke-width="1.2"/>
+      <rect x="76" y="284" width="60" height="18" rx="3" fill="var(--blue-bg)" stroke="var(--blue)" stroke-width="1.4"/>
+      <rect x="76" y="312" width="80" height="18" rx="3" fill="var(--green-bg)" stroke="var(--green)" stroke-width="1.4"/>
+      <path d="M130 265 h28 m-8 -6 l8 6 l-8 6" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+
+    <!-- パネル4イラスト: 歯車（機械の検算） -->
+    <g>
+      <circle cx="600" cy="300" r="22" fill="var(--accent-bg)" stroke="var(--text)" stroke-width="1.4"/>
+      <circle cx="600" cy="300" r="8" fill="var(--bg-card)" stroke="var(--text)" stroke-width="1.2"/>
+      <path d="M600 274 l0 -8 M600 326 l0 8 M574 300 l-8 0 M626 300 l8 0 M582 282 l-6 -6 M618 318 l6 6 M618 282 l6 -6 M582 318 l-6 6" stroke="var(--text)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M632 290 h20 m-7 -5 l7 5 l-7 5" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+
+    <!-- パネル5イラスト: 2つの箱と比較 -->
+    <g>
+      <rect x="76" y="428" width="42" height="36" rx="5" fill="var(--bg-secondary)" stroke="var(--text)" stroke-width="1.2"/>
+      <rect x="126" y="428" width="38" height="36" rx="5" fill="var(--amber-bg)" stroke="var(--amber)" stroke-width="1.4"/>
+      <text x="97" y="451" font-size="11" font-weight="700" fill="var(--text)" text-anchor="middle">TS</text>
+      <text x="145" y="451" font-size="11" font-weight="700" fill="var(--accent-dark)" text-anchor="middle">4!</text>
+    </g>
+
+    <!-- パネル6イラスト: 完成品（大✓） -->
+    <g>
+      <rect x="568" y="416" width="72" height="72" rx="8" fill="var(--green-bg)" stroke="var(--green)" stroke-width="1.6"/>
+      <path d="M584 452 l14 14 l26 -30" fill="none" stroke="var(--green)" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <text x="480" y="566" font-size="11" fill="var(--text)" text-anchor="middle">読む順: 左上から 1 → 2 → 3 → 4 → 5 → 6</text>
+  </g>
+</svg>
