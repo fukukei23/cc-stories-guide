@@ -324,3 +324,9 @@
   confidence: high
   episode: '090'
   source: 01_DECISIONS/sleep-algorithm/2026-12-24_sleepScoreのRattle証明付き再実装とクロス検証完遂.md
+- date: 2026-12-25
+  type: 判断の記録（3機MLR24指摘に対し補強1+3のみ採用し過剰防御を保留した取捨選択）
+  reason: 複数AIの批判的指摘に全部従わず純増分の2案だけ採用し、過剰防御・過剰検証の2案を保留した判断構造が再現可能なため
+  confidence: high
+  episode: '091'
+  source: 01_DECISIONS/claude-config/2026-10-07_Windows側claude-config-symlink補強1-3実行.md
