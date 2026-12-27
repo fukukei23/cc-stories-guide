@@ -1,0 +1,123 @@
+<!-- 素材: source/092_ラベルと棚の食い違いを入り口で止めた話.md -->
+<svg viewBox="0 0 960 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="s092-title s092-desc">
+  <title id="s092-title">ラベルと棚の食い違いを入り口で止めた話</title>
+  <desc id="s092-desc">最優先の棚に「いつか」ラベルの荷物が積まれていた失敗を、記録が確定する出入り口でラベルと棚を照合する検査員を置いて防ぐ仕組みにした話。古い荷物は免除の訓練期間を経て本番モードへ自動切替する。</desc>
+  <defs>
+    <filter id="sketchy" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="1.2"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#sketchy)">
+    <rect x="16" y="64" width="448" height="146" rx="8" fill="var(--bg-card)" stroke="var(--text)" stroke-width="1.4"/>
+    <rect x="496" y="64" width="448" height="146" rx="8" fill="var(--bg-card)" stroke="var(--text)" stroke-width="1.4"/>
+    <rect x="16" y="230" width="448" height="146" rx="8" fill="var(--bg-card)" stroke="var(--text)" stroke-width="1.4"/>
+    <rect x="496" y="230" width="448" height="146" rx="8" fill="var(--bg-card)" stroke="var(--text)" stroke-width="1.4"/>
+    <rect x="16" y="396" width="448" height="146" rx="8" fill="var(--bg-card)" stroke="var(--text)" stroke-width="1.4"/>
+    <rect x="496" y="396" width="448" height="146" rx="8" fill="var(--bg-card)" stroke="var(--text)" stroke-width="1.4"/>
+  </g>
+
+  <g>
+    <circle cx="48" cy="106" r="16" fill="var(--accent-bg)" stroke="var(--text)" stroke-width="1.2"/>
+    <circle cx="528" cy="106" r="16" fill="var(--accent-bg)" stroke="var(--text)" stroke-width="1.2"/>
+    <circle cx="48" cy="272" r="16" fill="var(--accent-bg)" stroke="var(--text)" stroke-width="1.2"/>
+    <circle cx="528" cy="272" r="16" fill="var(--accent-bg)" stroke="var(--text)" stroke-width="1.2"/>
+    <circle cx="48" cy="438" r="16" fill="var(--accent-bg)" stroke="var(--text)" stroke-width="1.2"/>
+    <circle cx="528" cy="438" r="16" fill="var(--accent-bg)" stroke="var(--text)" stroke-width="1.2"/>
+  </g>
+
+  <!-- パネル1: 最優先棚に「いつか」ラベルの荷物（棚2段+荷物・1個だけ色違い） -->
+  <g stroke="var(--text)" stroke-width="1.2" fill="none">
+    <line x1="78" y1="140" x2="160" y2="140"/>
+    <line x1="78" y1="185" x2="160" y2="185"/>
+  </g>
+  <g stroke="var(--text)" stroke-width="1.2">
+    <rect x="84" y="118" width="22" height="22" fill="var(--accent-bg)"/>
+    <rect x="110" y="118" width="22" height="22" fill="var(--accent-bg)"/>
+    <rect x="136" y="118" width="22" height="22" fill="var(--amber)"/>
+    <rect x="84" y="163" width="22" height="22" fill="var(--accent-bg)"/>
+    <rect x="110" y="163" width="22" height="22" fill="var(--amber)"/>
+  </g>
+  <text x="84" y="112" font-size="10" fill="var(--text)" font-family="'Noto Sans JP', sans-serif">いつか</text>
+
+  <!-- パネル2: 運び屋（頭+体+ずれた荷物）※x帯=548-646 -->
+  <g stroke="var(--text)" stroke-width="1.2">
+    <circle cx="568" cy="104" r="12" fill="var(--accent-bg)"/>
+    <rect x="558" y="120" width="20" height="34" rx="4" fill="var(--accent-bg)"/>
+    <rect x="588" y="128" width="20" height="20" fill="var(--amber)" transform="rotate(12 598 138)"/>
+  </g>
+  <text x="552" y="172" font-size="10" fill="var(--text)" font-family="'Noto Sans JP', sans-serif">置き場所≠ラベル</text>
+
+  <!-- パネル3: 検査ゲート（柱2本+梁+止められた荷物） -->
+  <g stroke="var(--text)" stroke-width="1.6" fill="none">
+    <line x1="88" y1="252" x2="88" y2="352"/>
+    <line x1="152" y1="252" x2="152" y2="352"/>
+    <line x1="80" y1="262" x2="160" y2="262"/>
+  </g>
+  <rect x="104" y="270" width="24" height="24" fill="var(--amber)" stroke="var(--text)" stroke-width="1.2"/>
+  <text x="92" y="330" font-size="10" fill="var(--text-secondary)" font-family="'Noto Sans JP', sans-serif">照合ポイント</text>
+
+  <!-- パネル4: 警告三角形（訓練期間=警告のみ） -->
+  <g stroke="var(--amber)" stroke-width="1.4">
+    <polygon points="598,268 634,330 562,330" fill="var(--amber-bg)"/>
+  </g>
+  <text x="598" y="318" font-size="24" font-weight="700" fill="var(--text)" text-anchor="middle" font-family="'Noto Sans JP', sans-serif">!</text>
+  <text x="598" y="352" font-size="10" fill="var(--text-secondary)" font-family="'Noto Sans JP', sans-serif">訓練期間=警告のみ</text>
+
+  <!-- パネル5: 5人のレビュアー（5丸+一致の印） -->
+  <g stroke="var(--text)" stroke-width="1.2" fill="var(--accent-bg)">
+    <circle cx="76" cy="450" r="10"/>
+    <circle cx="98" cy="450" r="10"/>
+    <circle cx="120" cy="450" r="10"/>
+    <circle cx="142" cy="450" r="10"/>
+    <circle cx="164" cy="450" r="10"/>
+  </g>
+  <polyline points="100,490 112,502 134,478" fill="none" stroke="var(--green)" stroke-width="3"/>
+  <text x="76" y="522" font-size="10" fill="var(--text-secondary)" font-family="'Noto Sans JP', sans-serif">6回の点検で全員一致</text>
+
+  <!-- パネル6: カレンダー+自動切替の印 -->
+  <g stroke="var(--text)" stroke-width="1.2">
+    <rect x="548" y="416" width="96" height="72" rx="6" fill="var(--accent-bg)"/>
+    <line x1="548" y1="436" x2="644" y2="436"/>
+    <polyline points="576,474 588,486 616,458" fill="none" stroke="var(--green)" stroke-width="3"/>
+  </g>
+  <text x="548" y="512" font-size="10" fill="var(--text-secondary)" font-family="'Noto Sans JP', sans-serif">予約日で本番モード</text>
+
+  <g font-family="'Noto Sans JP', sans-serif">
+    <g text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-dark)">
+      <text x="48" y="111">1</text>
+      <text x="528" y="111">2</text>
+      <text x="48" y="277">3</text>
+      <text x="528" y="277">4</text>
+      <text x="48" y="443">5</text>
+      <text x="528" y="443">6</text>
+    </g>
+
+    <g font-size="16.5" font-weight="700" fill="var(--text)">
+      <text x="178" y="106">最優先棚の異変</text>
+      <text x="658" y="106">犯人は運び屋の自分</text>
+      <text x="178" y="272">出入り口に検査員</text>
+      <text x="658" y="272">古い荷物は免除</text>
+      <text x="178" y="438">5人の点検で6回</text>
+      <text x="658" y="438">本番モードへ自動切替</text>
+    </g>
+
+    <g font-size="13" fill="var(--text-secondary)">
+      <text x="178" y="150">最優先の棚の荷物30個</text>
+      <text x="178" y="172">すべて「いつか」ラベルだった</text>
+      <text x="658" y="150">届ける時にラベルと棚を</text>
+      <text x="658" y="172">食い違わせていた</text>
+      <text x="178" y="316">記録が確定する瞬間に</text>
+      <text x="178" y="338">ラベルと棚を照合して止める</text>
+      <text x="658" y="316">新規だけ止める訓練期間</text>
+      <text x="658" y="338">間違いは警告表示のみ</text>
+      <text x="178" y="482">対立した案は全員一致で</text>
+      <text x="178" y="504">決着・再現した指摘だけ修正</text>
+      <text x="658" y="482">見間違いゼロを確認したら</text>
+      <text x="658" y="504">予約済みの日付で切替え</text>
+    </g>
+
+    <text x="480" y="566" font-size="11" fill="var(--text)" text-anchor="middle">読む順: 左上から 1 → 2 → 3 → 4 → 5 → 6</text>
+  </g>
+</svg>

@@ -330,3 +330,9 @@
   confidence: high
   episode: '091'
   source: 01_DECISIONS/claude-config/2026-10-07_Windows側claude-config-symlink補強1-3実行.md
+- date: 2026-12-27
+  type: 新仕様
+  reason: 起票欄違い検査hookの新規実装（MLR6ラウンド・案A確定・Phase0 warn-only）は「新しい仕組み」型として物語化可能
+  confidence: high
+  episode: '092'
+  source: 01_DECISIONS/claude-code/2026-12-27_バックログ起票欄違い検査hook実装.md
