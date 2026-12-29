@@ -336,3 +336,9 @@
   confidence: high
   episode: '092'
   source: 01_DECISIONS/claude-code/2026-12-27_バックログ起票欄違い検査hook実装.md
+- date: 2026-12-29
+  type: 事故解決（誤発火10連続の真因が書き方の問題と実測で判定し・即効の運用回避と根本対策の分離で落着させた経緯）
+  reason: 「警報9割が仕様通り正しい反応だった」を自ら認めて書き方を直した構造・症状と根本治療の分離判断が再現可能なため
+  confidence: high
+  episode: '093'
+  source: 01_DECISIONS/claude-code/2026-10-17_check-fail-coverage_D1-enforce-10発連続発火-真因特定とCONFIRM語運用回避ルール.md
